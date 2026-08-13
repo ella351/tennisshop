@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prof Elective 5</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <style>
+    :root { --magenta:#8B0000; --purple:#1a1a1a; --navy:#151738; --cream:#f4f6ec; --peach:#ffb18c; }
+    * { box-sizing:border-box; }
+    body { min-width:320px; margin:0; background:#e8ece1; color:#fff; font-family:Arial, Helvetica, sans-serif; }
+    .app { width:min(1440px, calc(100% - 32px)); min-height:calc(100vh - 32px); margin:16px auto; overflow:hidden; background:var(--cream); border-radius:38px; box-shadow:0 16px 40px #20233d28; }
+    .header { position:relative; min-height:182px; padding:22px 42px; overflow:hidden; background:linear-gradient(120deg, #8B0000, #1a1a1a); }
+    .eyebrow,.label { margin:0; font-size:.86rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; }
+    h1 { margin:5px 0 10px; font-size:clamp(2.5rem, 5.4vw, 4.25rem); line-height:.82; letter-spacing:-.06em; text-transform:uppercase; }
+    h1 span { color:#ff898d; } .submitted { margin:0; font-size:.96rem; }
+    .header-art { position:absolute; top:0; right:clamp(28px,6vw,84px); width:225px; height:130px; opacity:.62; }
+    .db { position:absolute; top:-3px; left:0; width:89px; height:108px; border:3px solid #fff; border-radius:50% / 18%; }
+    .db:before,.db:after { content:""; position:absolute; left:-3px; width:89px; height:35px; border:3px solid #fff; border-top:0; border-radius:0 0 50% 50%; }
+    .db:before { top:27px; } .db:after { top:62px; }
+    .doc { position:absolute; top:2px; left:106px; width:114px; height:111px; border:3px solid #fff; border-radius:17px; }
+    .doc i { display:block; height:7px; margin:23px 20px -13px; border-radius:8px; background:#fff; } .doc i:nth-child(2) { width:63%; } .doc i:nth-child(3) { width:44%; }
+    .arrow { position:absolute; top:51px; left:87px; font-size:36px; }
+    .layout { display:grid; grid-template-columns:222px minmax(0,1fr); gap:20px; padding:16px 14px 14px; }
+    .sidebar,.panel { border-radius:36px; }
+    .sidebar { min-height:580px; padding:19px 10px; background:linear-gradient(#8B0000,#1a1a1a); }
+    .sidebar .label { padding:0 12px 14px; }
+    .nav-button { display:flex; align-items:center; gap:12px; width:100%; padding:14px 15px; border:0; border-radius:22px; background:transparent; color:#fff; font-size:.94rem; font-weight:600; text-align:left; cursor:pointer; }
+    .nav-button:hover { background:#ffffff20; } .nav-button.active { color:#29234e; background:var(--cream); box-shadow:0 0 0 6px #ffffff3a; }
+    .nav-symbol { width:21px; font-size:1.25rem; text-align:center; }
+    .panel { min-height:580px; padding:18px 16px; background:linear-gradient(135deg,#8B0000 0%,#330000 48%,#1a1a1a 100%); }
+    .panel h2 { margin:4px 0 0; font-size:clamp(1.55rem,3vw,2.05rem); line-height:1.1; }
+    .intro { margin:24px 0 0; line-height:1.55; }
+    .open-box { max-width:100%; margin-top:18px; padding:28px; border:1px solid #ffffff42; border-radius:28px; background:#ffffff0b; }
+    .open-box p { margin:0 0 20px; font-size:1.1rem; } .open-link { display:inline-flex; align-items:center; gap:10px; min-height:52px; padding:14px 22px; border:0; border-radius:15px; background:var(--peach); color:#191a3b; font:800 1rem Arial,Helvetica,sans-serif; cursor:pointer; box-shadow:0 5px 0 #c87570; transition:transform .18s,box-shadow .18s,filter .18s; } .open-link:hover { transform:translateY(-2px); box-shadow:0 7px 0 #c87570; filter:brightness(1.05); } .open-link:active { transform:translateY(3px); box-shadow:0 2px 0 #c87570; } .open-link span { font-size:1.35rem; }
+    .chip { display:inline-block; margin-left:10px; padding:8px 14px; border-radius:999px; vertical-align:middle; background:var(--peach); color:#29213e; font-size:.78rem; font-weight:800; }
+    .buildings { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin-top:24px; }
+    .card { overflow:hidden; border:1px solid #ffffff35; border-radius:22px; background:#fff; box-shadow:0 8px 18px #0903113d; }
+    .card img { display:block; width:100%; height:auto; aspect-ratio:16/10; object-fit:cover; } .card p { margin:0; padding:13px 16px; color:#2c2341; font-weight:800; }
+    .customers { margin-top:22px; overflow-x:auto; border-radius:18px; background:#fff; color:#25213b; }
+    .customers table { width:100%; min-width:720px; border-collapse:collapse; font-size:.88rem; } .customers th,.customers td { padding:11px; border-bottom:1px solid #e1dbe5; text-align:left; } .customers th { color:#fff; background:#8B0000; }
+    .action-buttons { display:flex; flex-wrap:wrap; gap:7px; } .action-button { min-height:36px; padding:8px 12px; border:0; border-radius:10px; color:#fff; font-weight:700; cursor:pointer; } .edit-button { background:#8B0000; } .delete-button { background:#bd3d57; } .action-button:hover { filter:brightness(1.12); }
+    .modal { position:fixed; z-index:10; inset:0; display:none; align-items:center; justify-content:center; padding:18px; background:#101126b5; } .modal.show { display:flex; } .modal-box { width:min(620px,100%); max-height:90vh; overflow:auto; padding:24px; border-radius:24px; background:var(--cream); color:#221c38; } .modal-box h3 { margin:0 0 18px; } .edit-form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; } .field { display:grid; gap:5px; font-size:.85rem; font-weight:700; } .field input { width:100%; padding:10px; border:1px solid #bbb7c0; border-radius:9px; font:inherit; } .field.wide { grid-column:1 / -1; } .modal-actions { display:flex; justify-content:flex-end; gap:10px; margin-top:20px; } .modal-actions button { min-height:40px; padding:9px 16px; border:0; border-radius:10px; font-weight:800; cursor:pointer; } .cancel { color:#29213e; background:#dddcd5; } .save { color:#fff; background:#8B0000; }
+    footer { width:max-content; max-width:calc(100% - 32px); margin:-4px auto 8px; padding:10px 21px; border-radius:999px; background:var(--navy); font-size:.85rem; font-weight:600; text-align:center; }
+    @media (max-width:800px) { .app { width:100%; min-height:100vh; margin:0; border-radius:0; } .header { padding:22px 25px; } .header-art { right:15px; transform:scale(.75); transform-origin:top right; } .layout { grid-template-columns:1fr; padding:12px; } .sidebar { min-height:0; padding:13px; border-radius:25px; } .sidebar .label { padding-bottom:7px; } nav { display:flex; gap:8px; overflow-x:auto; padding:6px; } .nav-button { min-width:max-content; padding:10px 13px; border-radius:16px; } .panel { min-height:520px; border-radius:25px; } }
+    @media (max-width:520px) { .header { min-height:192px; padding:22px 18px; } h1 { max-width:250px; font-size:2.5rem; } .eyebrow { max-width:270px; font-size:.72rem; } .submitted { max-width:278px; font-size:.81rem; } .header-art { right:-28px; top:10px; transform:scale(.57); } .panel { padding:17px 13px; } .buildings { grid-template-columns:1fr; } .chip { margin:10px 0 0; } footer { margin-bottom:12px; font-size:.74rem; } .edit-form { grid-template-columns:1fr; } .field { grid-column:1 / -1; } .modal-box { padding:20px 16px; } }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <p class="eyebrow">Advanced Web Development: Back End</p>
+      <h1>Prof<br>Elective <span>5</span></h1>
+      <p class="submitted">Submitted by: Estrella, Ella R. and, Micua, Sandy Mea M.</p>
+    </header>
+    <main class="layout">
+      <aside class="sidebar"><p class="label">Worksheets</p><nav>
+        <button class="nav-button active" data-page="buildings"><span class="nav-symbol">&#8962;</span>Worksheet 1.1</button>
+        <button class="nav-button" data-page="customers"><span class="nav-symbol">&#8863;</span>Worksheet 1.2</button>
+      </nav></aside>
+      <section id="content" class="panel" aria-live="polite"></section>
+    </main>
+    <footer>Submitted to: Mr. Jim-mar F. Delos Reyes</footer>
+  </div>
+  <div class="modal" id="customer-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-box"><h3 id="modal-title">Edit Customer</h3><form id="customer-form"><input type="hidden" name="id" id="customer-id"><div class="edit-form"><label class="field wide">Customer Name<input name="customer" id="customer-name" required></label><label class="field">Contact Name<input name="contact" id="customer-contact"></label><label class="field">City<input name="city" id="customer-city"></label><label class="field wide">Address<input name="address" id="customer-address"></label><label class="field">Postal Code<input name="postal" id="customer-postal"></label><label class="field">Country<input name="country" id="customer-country"></label></div><div class="modal-actions"><button class="cancel" type="button">Cancel</button><button class="save" type="submit">Save Changes</button></div></form></div></div>
+  <script>
+    $(document).ready(function () {
+    const landingPage = `<p class="label">Worksheet 1.1</p><h2>Building Outputs</h2><div class="buildings"><article class="card"><img src="assets/academic-building.png" alt="Modern multi-storey academic building"><p>Academic Building</p></article><article class="card"><img src="assets/customer-building.png" alt="Three-storey campus building"><p>Campus Building</p></article></div><div class="open-box"><p>Open Worksheet 1.1</p><button type="button" class="open-link" id="open-worksheet"><span>↗</span> Open Worksheet 1.1 in New Tab</button></div>`;
+    function showPage(page) {
+      if (page === 'buildings') { $('#content').html(landingPage); return; }
+      $('#content').html('<p class="label">Worksheet 1.2</p><h2>Customer Manager <span class="chip">Loading records</span></h2><p class="intro">Loading customer records...</p>');
+      $.ajax({ type: 'POST', url: 'fetch-customers.php', cache: false,
+        success: function (rows) { const count = Math.max(0, (rows.match(/<tr>/g) || []).length - 1); $('#content').html('<p class="label">Worksheet 1.2</p><h2>Customer Manager <span class="chip">' + count + ' records</span></h2><div class="customers">' + rows + '</div>'); },
+        error: function () { $('#content').html('<p class="label">Worksheet 1.2</p><h2>Customer Manager</h2><p class="intro">Could not load customer records. Start Apache and MySQL in XAMPP, then make sure the tennisshop database exists.</p>'); }
+      });
+    }
+      $('.nav-button').on('click', function () { $('.nav-button').removeClass('active'); $(this).addClass('active'); showPage($(this).data('page')); });
+      $(document).on('click', '#open-worksheet', function () { window.open('worksheet-1-1.html', '_blank', 'noopener'); });
+      function closeModal() { $('#customer-modal').removeClass('show'); }
+      $(document).on('click', '.edit-button', function () { const b = $(this); $('#customer-id').val(b.data('id')); $('#customer-name').val(b.data('customer')); $('#customer-contact').val(b.data('contact')); $('#customer-address').val(b.data('address')); $('#customer-city').val(b.data('city')); $('#customer-postal').val(b.data('postal')); $('#customer-country').val(b.data('country')); $('#customer-modal').addClass('show'); });
+      $('.cancel').on('click', closeModal); $('#customer-modal').on('click', function(e) { if (e.target === this) closeModal(); });
+      $('#customer-form').on('submit', function(e) { e.preventDefault(); $.post('customer-action.php', $(this).serialize() + '&action=update', function(result) { if (result.success) { closeModal(); showPage('customers'); } else alert(result.message); }, 'json').fail(function() { alert('Unable to update this customer.'); }); });
+      $(document).on('click', '.delete-button', function () { const b = $(this); if (!confirm('Delete ' + b.data('name') + '?')) return; $.post('customer-action.php', { action:'delete', id:b.data('id') }, function(result) { if (result.success) showPage('customers'); else alert(result.message); }, 'json').fail(function() { alert('Unable to delete this customer.'); }); });
+    showPage('buildings');
+    });
+  </script>
+</body>
+</html>

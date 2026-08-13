@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Worksheet 1.1 | Student Information</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <style>
+    :root { --magenta:#aa149f; --cream:#f4f6ec; --peach:#ffb18c; --navy:#101337; }
+    * { box-sizing:border-box; } body { margin:0; min-width:320px; color:var(--navy); font-family:Arial,Helvetica,sans-serif; background:#e7ebe1; }
+    .page { width:min(1168px,calc(100% - 32px)); min-height:calc(100vh - 32px); margin:16px auto; padding:34px 36px; border-radius:36px; background:linear-gradient(135deg,#8B0000,#1a1a1a); box-shadow:0 15px 34px #1b183c32; }
+    .top { display:flex; align-items:start; justify-content:space-between; gap:18px; color:#fff; } .label { margin:0; font-size:.86rem; font-weight:800; letter-spacing:.07em; text-transform:uppercase; } h1 { margin:5px 0 0; font-size:1.8rem; }
+    .close { display:inline-flex; align-items:center; gap:8px; min-height:47px; padding:12px 20px; border:0; border-radius:99px; background:var(--peach); color:var(--navy); font-size:.92rem; font-weight:800; cursor:pointer; box-shadow:0 4px 0 #c87570; transition:transform .18s,box-shadow .18s,filter .18s; } .close:hover { transform:translateY(-2px); box-shadow:0 6px 0 #c87570; filter:brightness(1.05); } .close:active { transform:translateY(3px); box-shadow:0 1px 0 #c87570; }
+    .cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:40px; } .card { padding:19px; border-radius:34px; background:var(--cream); }
+    .role { display:inline-block; padding:7px 12px; border-radius:99px; background:var(--peach); font-size:.8rem; font-weight:700; } h2 { margin:10px 0 16px; font-size:1.15rem; }
+    dl { margin:0; } .row { display:grid; grid-template-columns:96px 1fr; gap:0; padding:8px 0; border-top:1px solid #cfd4ca; } dt { font-weight:800; } dd { margin:0; }
+    .photo-card { grid-column:1 / -1; justify-self:center; width:fit-content; max-width:100%; padding:18px; background:linear-gradient(135deg,#8B0000,#1a1a1a); box-shadow:0 10px 20px #52104c45; } .photo-card img { display:block; width:min(100%, 430px); height:auto; max-height:480px; border:4px solid #fff2e9; border-radius:23px; object-fit:contain; box-shadow:0 6px 16px #1c09263f; }
+    @media (max-width:650px) { .page { width:100%; min-height:100vh; margin:0; padding:25px 18px; border-radius:0; } .cards { grid-template-columns:1fr; margin-top:28px; } .card { border-radius:25px; } .top { align-items:center; } h1 { font-size:1.5rem; } .close { padding:11px 15px; } .row { grid-template-columns:80px 1fr; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="top"><div><p class="label">Worksheet 1.1</p><h1>Student Information</h1></div><button class="close" type="button">Close Tab</button></div>
+    <section class="cards">
+      <article class="card"><span class="role">Coder</span><h2>Ella R. Estrella</h2><dl><div class="row"><dt>Age</dt><dd>22</dd></div><div class="row"><dt>Course</dt><dd>BSIT</dd></div><div class="row"><dt>Address</dt><dd>Casilagan, Santa Cruz, Ilocos Sur</dd></div><div class="row"><dt>Year Level</dt><dd>4th Year</dd></div></dl></article>
+      <article class="card"><span class="role">Spectator</span><h2>Sandy Mae Micua</h2><dl><div class="row"><dt>Age</dt><dd>21</dd></div><div class="row"><dt>Course</dt><dd>BSIT</dd></div><div class="row"><dt>Address</dt><dd>Rising, La Union</dd></div><div class="row"><dt>Year Level</dt><dd>4th Year</dd></div></dl></article>
+      <article class="card photo-card"><img src="assets/students-photo.jpg" alt="Ella R. Estrella and Sandy Mae Micua"></article>
+    </section>
+  </main>
+  <script>$(document).ready(function () { $('.close').on('click', function () { if (!confirm('Close this Student Information tab?')) return; window.close(); setTimeout(function () { if (!window.closed) window.location.href = 'index.html'; }, 250); }); });</script>
+</body>
+</html>
